@@ -1376,10 +1376,10 @@ html[data-theme="dark"] .toast.toast-error { color: #2B0808; }
   border: 3px solid var(--teal);
   border-radius: 22px;
   box-shadow: var(--shadow-lg);
-  width: min(720px, 95vw);
-  max-height: 92vh;
+  width: min(740px, 95vw);
+  max-height: 94vh;
   overflow-y: auto;
-  padding: 26px 30px 24px;
+  padding: 18px 26px 18px;
   text-align: center;
   animation: modalBounce 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -3302,6 +3302,9 @@ html[data-theme="dark"] .btn-grade-warn {
     if (lifeBox) lifeBox.classList.add('hidden');
     if (actions) actions.classList.add('hidden');
     qaBox.classList.remove('hidden');
+    if (typeof qaBox.scrollIntoView === 'function') {
+      qaBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     sfx.beep(760);
   }
 
@@ -3377,6 +3380,9 @@ html[data-theme="dark"] .btn-grade-warn {
     stepPick.classList.add('hidden');
     stepAsk.classList.remove('hidden');
     box.classList.remove('hidden');
+    if (typeof box.scrollIntoView === 'function') {
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     sfx.beep(700);
   }
 
