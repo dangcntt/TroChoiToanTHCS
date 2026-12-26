@@ -134,6 +134,40 @@ kbd {
   color: var(--text);
 }
 
+/* ---------- Microsoft Fluent 3D Emoji Icons ---------- */
+.f3d-ico {
+  display: inline-block;
+  vertical-align: -0.22em;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.16));
+  flex-shrink: 0;
+}
+
+.winner-mascot .f3d-ico {
+  vertical-align: middle;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.22));
+}
+
+.winner-deco-left,
+.winner-deco-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grade-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.winner-pill {
+  gap: 6px;
+}
+
 /* ---------- App Shell ---------- */
 .app-shell {
   display: flex;
@@ -810,17 +844,24 @@ html[data-theme="dark"] .game-card:nth-child(6n+5):hover { border-color: #34D399
 html[data-theme="dark"] .game-card:nth-child(6n+6):hover { border-color: #FB7185; }
 
 .game-card-icon {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
-  border-radius: 12px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.55rem;
   background: var(--surface);
   border: 1.5px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.game-card-icon .f3d-ico {
+  width: 34px !important;
+  height: 34px !important;
+  filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.2));
 }
 
 .game-card:hover .game-card-icon {
@@ -1833,7 +1874,8 @@ html[data-theme="dark"] .btn-grade-warn {
   .panel-title { font-size: 1.42rem; }
   .game-card-title { font-size: 1.08rem; }
   .game-card-sub { font-size: 0.86rem; -webkit-line-clamp: 2; }
-  .game-card-icon { width: 54px; height: 54px; font-size: 1.9rem; }
+  .game-card-icon { width: 56px; height: 56px; font-size: 1.9rem; }
+  .game-card-icon .f3d-ico { width: 42px !important; height: 42px !important; }
   .dock-dot { height: 36px; font-size: 0.85rem; }
   .dock-dot-text { display: inline; }
 }
@@ -1863,7 +1905,7 @@ html[data-theme="dark"] .btn-grade-warn {
         </button>
         <div id="status-pill" class="status-pill" title="Lớp hiện tại và số học sinh sẵn sàng gọi tên">
           <span class="status-dot" aria-hidden="true"></span>
-          <span aria-hidden="true">🏫</span>
+          <span data-ico="school" data-ico-size="20" aria-hidden="true">🏫</span>
           <span id="status-class-name">Lớp 7A1</span>
           <span class="status-divider">|</span>
           <span id="status-eligible-count" class="mono">20/20 sẵn sàng</span>
@@ -1872,7 +1914,7 @@ html[data-theme="dark"] .btn-grade-warn {
 
       <div class="topbar-right">
         <label class="grade-control" for="grade-select" title="Chọn khối lớp cho câu hỏi thử thách Toán THCS">
-          <span class="grade-label">📚 Khối</span>
+          <span class="grade-label"><span data-ico="books" data-ico-size="18" aria-hidden="true">📚</span> Khối</span>
           <select id="grade-select" class="top-select">
             <option value="6">Lớp 6</option>
             <option value="7">Lớp 7</option>
@@ -1908,8 +1950,8 @@ html[data-theme="dark"] .btn-grade-warn {
           <aside class="hub-panel hub-roster-panel">
             <div class="panel-header">
               <div>
-                <h1 class="panel-title">📋 Quản lý lớp học</h1>
-                <p class="panel-subtitle">💾 Tự động lưu trên máy • 📽️ Sẵn sàng trình chiếu</p>
+                <h1 class="panel-title"><span data-ico="clipboard" data-ico-size="24" aria-hidden="true">📋</span> Quản lý lớp học</h1>
+                <p class="panel-subtitle"><span data-ico="save" data-ico-size="15" aria-hidden="true">💾</span> Tự động lưu trên máy • <span data-ico="sparkles" data-ico-size="15" aria-hidden="true">✨</span> Sẵn sàng trình chiếu</p>
               </div>
               <span id="hub-roster-badge" class="badge-pill mono">20 HS</span>
             </div>
@@ -1924,23 +1966,23 @@ html[data-theme="dark"] .btn-grade-warn {
             <div class="quick-options-row">
               <label class="toggle-chip" for="chk-no-repeat">
                 <input id="chk-no-repeat" type="checkbox" checked />
-                <span>🎲 Không gọi lặp trong tiết</span>
+                <span><span data-ico="dice" data-ico-size="18" aria-hidden="true">🎲</span> Không gọi lặp trong tiết</span>
               </label>
               <button id="btn-reset-called" class="btn btn-sm btn-amber-outline" type="button" title="Đặt lại trạng thái đã gọi nhưng giữ nguyên điểm cộng">
-                ↻ Làm mới lượt gọi
+                <span data-ico="reload" data-ico-size="16" aria-hidden="true">↻</span> Làm mới lượt gọi
               </button>
             </div>
 
             <div class="bulk-editor-box">
               <div class="box-row-head">
-                <label for="bulk-roster-input" class="field-label">📥 Dán danh sách lớp (mỗi dòng, dấu phẩy hoặc Tab từ Excel)</label>
-                <button id="btn-save-bulk" class="btn btn-sm btn-teal" type="button">💾 Lưu danh sách</button>
+                <label for="bulk-roster-input" class="field-label">Dán danh sách lớp (mỗi dòng, dấu phẩy hoặc Tab từ Excel)</label>
+                <button id="btn-save-bulk" class="btn btn-sm btn-teal" type="button"><span data-ico="save" data-ico-size="16" aria-hidden="true">💾</span> Lưu danh sách</button>
               </div>
               <textarea id="bulk-roster-input" class="roster-textarea" rows="3" placeholder="Nguyễn Minh Anh&#10;Trần Gia Bảo&#10;Lê Ngọc Hân..."></textarea>
             </div>
 
             <div class="single-add-row">
-              <input id="single-student-input" class="input-text" type="text" placeholder="👤 Thêm nhanh 1 học sinh..." maxlength="60" />
+              <input id="single-student-input" class="input-text" type="text" placeholder="Thêm nhanh 1 học sinh..." maxlength="60" />
               <button id="btn-add-single" class="btn btn-sm btn-blue" type="button">+ Thêm</button>
             </div>
 
@@ -1962,10 +2004,10 @@ html[data-theme="dark"] .btn-grade-warn {
           <section class="hub-panel hub-games-panel">
             <div class="panel-header">
               <div>
-                <h2 class="panel-title">🎮 Chọn trò chơi gọi tên <span class="accent-text">(12 mini-game)</span></h2>
+                <h2 class="panel-title"><span data-ico="gamepad" data-ico-size="25" aria-hidden="true">🎮</span> Chọn trò chơi gọi tên <span class="accent-text">(12 mini-game)</span></h2>
                 <p class="panel-subtitle">Bấm thẻ trò chơi hoặc nhấn phím <kbd>→</kbd> để chuyển slide • Nhấn <kbd>Space</kbd> để bắt đầu chơi</p>
               </div>
-              <button id="btn-go-scoreboard" class="btn btn-sm btn-amber" type="button">🏆 Bảng vinh danh</button>
+              <button id="btn-go-scoreboard" class="btn btn-sm btn-amber" type="button"><span data-ico="trophy" data-ico-size="18" aria-hidden="true">🏆</span> Bảng vinh danh</button>
             </div>
             <div id="game-launcher-grid" class="game-launcher-grid"></div>
           </section>
@@ -1991,13 +2033,13 @@ html[data-theme="dark"] .btn-grade-warn {
         <div class="score-layout">
           <div class="score-header">
             <div>
-              <h1 class="panel-title">🏆 Bảng vinh danh &amp; Lịch sử gọi tên</h1>
+              <h1 class="panel-title"><span data-ico="trophy" data-ico-size="26" aria-hidden="true">🏆</span> Bảng vinh danh &amp; Lịch sử gọi tên</h1>
               <p class="panel-subtitle" id="score-class-subtitle">Thống kê lớp Lớp 7A1</p>
             </div>
             <div class="score-actions">
               <button id="btn-export-csv-score" class="btn btn-sm btn-teal" type="button">⬇ Xuất báo cáo CSV</button>
-              <button id="btn-reset-round-score" class="btn btn-sm btn-amber-outline" type="button">↻ Làm mới lượt tiết</button>
-              <button id="btn-clear-history" class="btn btn-sm btn-danger-ghost" type="button">🗑 Xóa lịch sử</button>
+              <button id="btn-reset-round-score" class="btn btn-sm btn-amber-outline" type="button"><span data-ico="reload" data-ico-size="16" aria-hidden="true">↻</span> Làm mới lượt tiết</button>
+              <button id="btn-clear-history" class="btn btn-sm btn-danger-ghost" type="button"><span data-ico="trash" data-ico-size="16" aria-hidden="true">🗑</span> Xóa lịch sử</button>
             </div>
           </div>
 
@@ -2006,7 +2048,7 @@ html[data-theme="dark"] .btn-grade-warn {
           <div class="score-grid">
             <div class="score-card">
               <div class="score-card-head">
-                <h2>🏅 Bảng xếp hạng điểm cộng</h2>
+                <h2><span data-ico="medal1" data-ico-size="20" aria-hidden="true">🏅</span> Bảng xếp hạng điểm cộng</h2>
                 <span class="badge-pill mono" id="leaderboard-count">0 HS</span>
               </div>
               <div id="leaderboard-list" class="leaderboard-list"></div>
@@ -2014,7 +2056,7 @@ html[data-theme="dark"] .btn-grade-warn {
 
             <div class="score-card">
               <div class="score-card-head">
-                <h2>📜 Lịch sử gọi tên</h2>
+                <h2><span data-ico="scroll" data-ico-size="20" aria-hidden="true">📜</span> Lịch sử gọi tên</h2>
                 <span class="badge-pill mono" id="history-count">0 lượt</span>
               </div>
               <div class="table-scroll">
@@ -2063,8 +2105,8 @@ html[data-theme="dark"] .btn-grade-warn {
     <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
     <div class="winner-card">
       <button id="winner-close-btn" class="modal-close-btn" type="button" aria-label="Đóng cửa sổ">×</button>
-      <div class="winner-deco-left" aria-hidden="true">🎉 ✨</div>
-      <div class="winner-deco-right" aria-hidden="true">⭐ 🏆</div>
+      <div class="winner-deco-left" aria-hidden="true"><span data-ico="party" data-ico-size="30">🎉</span><span data-ico="sparkles" data-ico-size="26">✨</span></div>
+      <div class="winner-deco-right" aria-hidden="true"><span data-ico="star" data-ico-size="26">⭐</span><span data-ico="trophy" data-ico-size="30">🏆</span></div>
 
       <div class="winner-top-pills">
         <span id="winner-game-pill" class="winner-pill">🎯 Trò chơi</span>
@@ -2073,10 +2115,10 @@ html[data-theme="dark"] .btn-grade-warn {
 
       <div class="winner-mascot-wrap" aria-hidden="true">
         <span id="winner-mascot" class="winner-mascot">🦊</span>
-        <span class="winner-mascot-spark">✨</span>
+        <span class="winner-mascot-spark" data-ico="sparkles" data-ico-size="24">✨</span>
       </div>
 
-      <div class="winner-kicker">✨ XIN MỜI BẠN LÊN BẢNG ✨</div>
+      <div class="winner-kicker"><span data-ico="sparkles" data-ico-size="16" aria-hidden="true">✨</span> XIN MỜI BẠN LÊN BẢNG <span data-ico="sparkles" data-ico-size="16" aria-hidden="true">✨</span></div>
       <h2 id="winner-student-name" class="winner-name">Nguyễn Minh Anh</h2>
       <div id="winner-student-meta" class="winner-meta mono">STT #1 • 0 điểm cộng</div>
       <p id="winner-extra-note" class="winner-extra-note hidden"></p>
@@ -2085,7 +2127,7 @@ html[data-theme="dark"] .btn-grade-warn {
       <div class="challenge-zone">
         <div class="challenge-controls">
           <button id="btn-draw-challenge" class="btn btn-challenge" type="button">
-            ⚡ Rút thử thách Toán THCS (15s)
+            <span data-ico="lightning" data-ico-size="19" aria-hidden="true">⚡</span> Rút thử thách Toán THCS (15s)
           </button>
         </div>
 
@@ -2109,24 +2151,24 @@ html[data-theme="dark"] .btn-grade-warn {
       <div id="lifeline-box" class="lifeline-box hidden">
         <div id="lifeline-step-ask">
           <div class="lifeline-head">
-            <span class="lifeline-title">🆘 QUYỀN TRỢ GIÚP — CÂU HỎI GIẢI CỨU</span>
+            <span class="lifeline-title"><span data-ico="sos" data-ico-size="20" aria-hidden="true">🆘</span> QUYỀN TRỢ GIÚP — CÂU HỎI GIẢI CỨU</span>
             <button id="btn-lifeline-cancel" class="btn btn-xs btn-ghost" type="button">← Quay lại</button>
           </div>
           <p id="lifeline-ask-desc" class="lifeline-desc"></p>
           <div class="lifeline-ask-actions">
             <button id="btn-lifeline-correct" class="btn-lifeline btn-lifeline-pass" type="button">
-              <span>✅</span><span>Trả lời ĐÚNG — Chọn người khác!</span>
+              <span data-ico="check" data-ico-size="20" aria-hidden="true">✅</span><span>Trả lời ĐÚNG — Chọn người khác!</span>
             </button>
             <button id="btn-lifeline-wrong" class="btn-lifeline btn-lifeline-fail" type="button">
-              <span>❌</span><span>Không trả lời được — Lên bảng làm!</span>
+              <span data-ico="cross" data-ico-size="18" aria-hidden="true">❌</span><span>Không trả lời được — Lên bảng làm!</span>
             </button>
           </div>
         </div>
 
         <div id="lifeline-step-pick" class="hidden">
           <div class="lifeline-head">
-            <span class="lifeline-title">🎯 CHỌN BẠN LÊN BẢNG THAY</span>
-            <button id="btn-lifeline-random" class="btn btn-xs btn-amber" type="button">🎲 Chọn ngẫu nhiên</button>
+            <span class="lifeline-title"><span data-ico="target" data-ico-size="20" aria-hidden="true">🎯</span> CHỌN BẠN LÊN BẢNG THAY</span>
+            <button id="btn-lifeline-random" class="btn btn-xs btn-amber" type="button"><span data-ico="dice" data-ico-size="16" aria-hidden="true">🎲</span> Chọn ngẫu nhiên</button>
           </div>
           <p id="lifeline-pick-sub" class="lifeline-desc"></p>
           <div id="lifeline-candidates" class="lifeline-candidates"></div>
@@ -2136,19 +2178,19 @@ html[data-theme="dark"] .btn-grade-warn {
       <!-- Grading Actions -->
       <div class="winner-actions">
         <button id="btn-grade-plus" class="btn-grade btn-grade-plus" type="button">
-          <span class="grade-icon">⚡</span>
+          <span class="grade-icon" data-ico="lightning" data-ico-size="22" aria-hidden="true">⚡</span>
           <span>Trả lời nhanh</span>
         </button>
         <button id="btn-grade-done" class="btn-grade btn-grade-done" type="button">
-          <span class="grade-icon">✅</span>
+          <span class="grade-icon" data-ico="check" data-ico-size="22" aria-hidden="true">✅</span>
           <span>Hoàn thành</span>
         </button>
         <button id="btn-grade-retry-try" class="btn-grade btn-grade-warn" type="button">
-          <span class="grade-icon">🆘</span>
+          <span class="grade-icon" data-ico="sos" data-ico-size="22" aria-hidden="true">🆘</span>
           <span>Nhờ sự trợ giúp</span>
         </button>
         <button id="btn-grade-repick" class="btn-grade btn-grade-neutral" type="button">
-          <span class="grade-icon">🔄</span>
+          <span class="grade-icon" data-ico="reload" data-ico-size="20" aria-hidden="true">🔄</span>
           <span>Gọi lại (không tính lượt)</span>
         </button>
       </div>
@@ -2183,6 +2225,265 @@ html[data-theme="dark"] .btn-grade-warn {
   </div>
 
   <script>
+/* ===== core/icon_kit.js ===== */
+/* ============================================================
+   Microsoft Fluent UI 3D Emoji Library (jsDelivr CDN)
+   Glossy Pixar-style 3D PNG icons with automatic offline fallback
+   Exposes window.MathIconKit BEFORE app_core.js loads.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const BASE = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/';
+
+  // Verified 200 OK entries: [folderPath, filename, unicodeFallback]
+  const CATALOG = {
+    // ---- 12 Mini-Games ----
+    fishing: ['Fishing pole', 'fishing_pole_3d.png', '🎣'],
+    rocket: ['Rocket', 'rocket_3d.png', '🚀'],
+    joystick: ['Joystick', 'joystick_3d.png', '🕹️'],
+    gift: ['Wrapped gift', 'wrapped_gift_3d.png', '🎁'],
+    balloon: ['Balloon', 'balloon_3d.png', '🎈'],
+    slot: ['Slot machine', 'slot_machine_3d.png', '🎰'],
+    plinko: ['Triangular ruler', 'triangular_ruler_3d.png', '📐'],
+    radar: ['Satellite antenna', 'satellite_antenna_3d.png', '📡'],
+    ufo: ['Flying saucer', 'flying_saucer_3d.png', '🛸'],
+    cage: ['Pool 8 ball', 'pool_8_ball_3d.png', '🎱'],
+    egg: ['Egg', 'egg_3d.png', '🥚'],
+    frog: ['Frog', 'frog_3d.png', '🐸'],
+
+    // ---- UI & Modal Actions ----
+    home: ['House', 'house_3d.png', '🏠'],
+    trophy: ['Trophy', 'trophy_3d.png', '🏆'],
+    school: ['School', 'school_3d.png', '🏫'],
+    books: ['Books', 'books_3d.png', '📚'],
+    clipboard: ['Clipboard', 'clipboard_3d.png', '📋'],
+    dice: ['Game die', 'game_die_3d.png', '🎲'],
+    gamepad: ['Video game', 'video_game_3d.png', '🎮'],
+    lightning: ['High voltage', 'high_voltage_3d.png', '⚡'],
+    check: ['Check mark button', 'check_mark_button_3d.png', '✅'],
+    sos: ['Sos button', 'sos_button_3d.png', '🆘'],
+    reload: ['Counterclockwise arrows button', 'counterclockwise_arrows_button_3d.png', '🔄'],
+    cross: ['Cross mark', 'cross_mark_3d.png', '❌'],
+    target: ['Bullseye', 'bullseye_3d.png', '🎯'],
+    crown: ['Crown', 'crown_3d.png', '👑'],
+    sparkles: ['Sparkles', 'sparkles_3d.png', '✨'],
+    party: ['Party popper', 'party_popper_3d.png', '🎉'],
+    star: ['Star', 'star_3d.png', '⭐'],
+    bulb: ['Light bulb', 'light_bulb_3d.png', '💡'],
+    sun: ['Sun', 'sun_3d.png', '☀️'],
+    moon: ['Crescent moon', 'crescent_moon_3d.png', '🌙'],
+    speaker: ['Speaker high volume', 'speaker_high_volume_3d.png', '🔊'],
+    muted: ['Muted speaker', 'muted_speaker_3d.png', '🔇'],
+    medal1: ['1st place medal', '1st_place_medal_3d.png', '🥇'],
+    medal2: ['2nd place medal', '2nd_place_medal_3d.png', '🥈'],
+    medal3: ['3rd place medal', '3rd_place_medal_3d.png', '🥉'],
+    scroll: ['Scroll', 'scroll_3d.png', '📜'],
+    save: ['Floppy disk', 'floppy_disk_3d.png', '💾'],
+    trash: ['Wastebasket', 'wastebasket_3d.png', '🗑'],
+    hourglass: ['Hourglass not done', 'hourglass_not_done_3d.png', '⏳'],
+    prohibited: ['Prohibited', 'prohibited_3d.png', '🚫'],
+    people: ['Busts in silhouette', 'busts_in_silhouette_3d.png', '👥'],
+    hand: ['Waving hand/Default', 'waving_hand_3d_default.png', '👋'],
+    student: ['Student/Default', 'student_3d_default.png', '🧑‍🎓'],
+    wave: ['Water wave', 'water_wave_3d.png', '🌊'],
+
+    // ---- 22 Cute Student Mascots (3D Animals) ----
+    fox: ['Fox', 'fox_3d.png', '🦊'],
+    panda: ['Panda', 'panda_3d.png', '🐼'],
+    lion: ['Lion', 'lion_3d.png', '🦁'],
+    tiger: ['Tiger face', 'tiger_face_3d.png', '🐯'],
+    koala: ['Koala', 'koala_3d.png', '🐨'],
+    monkey: ['Monkey face', 'monkey_face_3d.png', '🐵'],
+    unicorn: ['Unicorn', 'unicorn_3d.png', '🦄'],
+    octopus: ['Octopus', 'octopus_3d.png', '🐙'],
+    owl: ['Owl', 'owl_3d.png', '🦉'],
+    dolphin: ['Dolphin', 'dolphin_3d.png', '🐬'],
+    trex: ['T-rex', 't-rex_3d.png', '🦖'],
+    penguin: ['Penguin', 'penguin_3d.png', '🐧'],
+    bee: ['Honeybee', 'honeybee_3d.png', '🐝'],
+    butterfly: ['Butterfly', 'butterfly_3d.png', '🦋'],
+    turtle: ['Turtle', 'turtle_3d.png', '🐢'],
+    whale: ['Spouting whale', 'spouting_whale_3d.png', '🐳'],
+    rabbit: ['Rabbit face', 'rabbit_face_3d.png', '🐰'],
+    cat: ['Cat face', 'cat_face_3d.png', '🐱'],
+    dog: ['Dog face', 'dog_face_3d.png', '🐶'],
+    chick: ['Hatching chick', 'hatching_chick_3d.png', '🐥'],
+    raccoon: ['Raccoon', 'raccoon_3d.png', '🦝'],
+    bear: ['Bear', 'bear_3d.png', '🐻'],
+
+    // ---- Sea Creatures, Dino & Pond Scenery ----
+    tropical_fish: ['Tropical fish', 'tropical_fish_3d.png', '🐠'],
+    fish: ['Fish', 'fish_3d.png', '🐟'],
+    blowfish: ['Blowfish', 'blowfish_3d.png', '🐡'],
+    crab: ['Crab', 'crab_3d.png', '🦀'],
+    lobster: ['Lobster', 'lobster_3d.png', '🦞'],
+    squid: ['Squid', 'squid_3d.png', '🦑'],
+    coral: ['Coral', 'coral_3d.png', '🪸'],
+    shell: ['Spiral shell', 'spiral_shell_3d.png', '🐚'],
+    hibiscus: ['Hibiscus', 'hibiscus_3d.png', '🌺'],
+    herb: ['Herb', 'herb_3d.png', '🌿'],
+    sauropod: ['Sauropod', 'sauropod_3d.png', '🦕'],
+    dragon: ['Dragon', 'dragon_3d.png', '🐉'],
+    hammer: ['Hammer', 'hammer_3d.png', '🔨'],
+    volcano: ['Volcano', 'volcano_3d.png', '🌋'],
+    palm: ['Palm tree', 'palm_tree_3d.png', '🌴'],
+    nest: ['Nest with eggs', 'nest_with_eggs_3d.png', '🥚'],
+    lotus: ['Lotus', 'lotus_3d.png', '🌸'],
+    blossom: ['Cherry blossom', 'cherry_blossom_3d.png', '🌸'],
+    alien: ['Alien', 'alien_3d.png', '👽'],
+    pine: ['Evergreen tree', 'evergreen_tree_3d.png', '🌲']
+  };
+
+  // Alias raw Unicode emoji characters -> canonical key
+  const EMOJI_TO_KEY = {
+    '🎣': 'fishing', '🚀': 'rocket', '🕹': 'joystick', '🕹️': 'joystick',
+    '🎁': 'gift', '🧰': 'gift', '🎈': 'balloon', '🎰': 'slot',
+    '🔺': 'plinko', '📐': 'plinko', '📡': 'radar', '🛸': 'ufo',
+    '🎱': 'cage', '🥚': 'egg', '🐸': 'frog',
+    '🏠': 'home', '🏆': 'trophy', '🏫': 'school', '📚': 'books',
+    '📋': 'clipboard', '🎲': 'dice', '🎮': 'gamepad', '⚡': 'lightning',
+    '✅': 'check', '🆘': 'sos', '🔄': 'reload', '↻': 'reload',
+    '❌': 'cross', '🎯': 'target', '👑': 'crown', '✨': 'sparkles',
+    '🎉': 'party', '⭐': 'star', '🌟': 'star', '💡': 'bulb',
+    '☀': 'sun', '☀️': 'sun', '🌙': 'moon', '🔊': 'speaker', '🔇': 'muted',
+    '🥇': 'medal1', '🥈': 'medal2', '🥉': 'medal3', '📜': 'scroll',
+    '💾': 'save', '🗑': 'trash', '🗑️': 'trash', '⏳': 'hourglass',
+    '🚫': 'prohibited', '👥': 'people', '🙋': 'hand', '👋': 'hand',
+    '👦': 'student', '🧑': 'student', '🧑‍🎓': 'student', '🌊': 'wave',
+    '🦊': 'fox', '🐼': 'panda', '🦁': 'lion', '🐯': 'tiger',
+    '🐨': 'koala', '🐵': 'monkey', '🦄': 'unicorn', '🐙': 'octopus',
+    '🦉': 'owl', '🐬': 'dolphin', '🦖': 'trex', '🐧': 'penguin',
+    '🐝': 'bee', '🦋': 'butterfly', '🐢': 'turtle', '🐳': 'whale',
+    '🐰': 'rabbit', '🐱': 'cat', '🐶': 'dog', '🐥': 'chick',
+    '🦝': 'raccoon', '🐻': 'bear',
+    '🐠': 'tropical_fish', '🐟': 'fish', '🐡': 'blowfish', '🦀': 'crab',
+    '🦞': 'lobster', '🦑': 'squid', '🪸': 'coral', '🐚': 'shell',
+    '🌺': 'hibiscus', '🌿': 'herb', '🦕': 'sauropod', '🐉': 'dragon',
+    '🔨': 'hammer', '🌋': 'volcano', '🌴': 'palm', '🪺': 'nest',
+    '🪷': 'lotus', '🌸': 'blossom', '👽': 'alien', '🌲': 'pine'
+  };
+
+  function resolve(keyOrEmoji) {
+    if (!keyOrEmoji) return null;
+    const raw = String(keyOrEmoji).trim();
+    const key = CATALOG[raw] ? raw : EMOJI_TO_KEY[raw];
+    if (!key || !CATALOG[key]) return null;
+    const entry = CATALOG[key];
+    const folderEncoded = entry[0].split('/').map(encodeURIComponent).join('/');
+    return {
+      key: key,
+      url: BASE + folderEncoded + '/3D/' + entry[1],
+      fallback: entry[2]
+    };
+  }
+
+  function escapeAttr(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function url(keyOrEmoji) {
+    const info = resolve(keyOrEmoji);
+    return info ? info.url : null;
+  }
+
+  function html(keyOrEmoji, sizePx, extraClass) {
+    const info = resolve(keyOrEmoji);
+    const sz = Number(sizePx) > 0 ? Math.round(Number(sizePx)) : 20;
+    if (!info) {
+      return '<span aria-hidden="true">' + escapeAttr(keyOrEmoji || '') + '</span>';
+    }
+    const cls = 'f3d-ico' + (extraClass ? ' ' + extraClass : '');
+    const fb = escapeAttr(info.fallback).replace(/'/g, '&#39;');
+    return '<img class="' + cls + '" src="' + info.url + '" alt="" width="' + sz + '" height="' + sz
+      + '" style="width:' + sz + 'px;height:' + sz + 'px;" loading="eager" decoding="async" draggable="false" '
+      + 'data-ico-key="' + info.key + '" '
+      + 'onerror="this.replaceWith(document.createTextNode(\'' + fb + '\'))" />';
+  }
+
+  // Image cache for smooth 60fps HTML5 Canvas rendering
+  const imgCache = {};
+
+  function getImage(keyOrEmoji) {
+    const info = resolve(keyOrEmoji);
+    if (!info) return null;
+    if (imgCache[info.key]) return imgCache[info.key];
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.decoding = 'async';
+    img._ready = false;
+    img._failed = false;
+    img._fallback = info.fallback;
+    img.onload = function () { img._ready = true; };
+    img.onerror = function () { img._failed = true; };
+    img.src = info.url;
+    imgCache[info.key] = img;
+    return img;
+  }
+
+  function preload(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach((item) => getImage(item));
+  }
+
+  function draw(ctx, keyOrEmoji, cx, cy, sizePx, opts) {
+    if (!ctx) return;
+    const info = resolve(keyOrEmoji);
+    const sz = Number(sizePx) > 0 ? Number(sizePx) : 32;
+    const o = opts || {};
+    const img = info ? getImage(info.key) : null;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (o.rotate) ctx.rotate(o.rotate);
+    if (o.flipX) ctx.scale(-1, 1);
+    if (o.alpha != null) ctx.globalAlpha *= o.alpha;
+
+    if (img && img._ready && img.naturalWidth > 0) {
+      if (o.shadow) {
+        ctx.shadowColor = typeof o.shadow === 'string' ? o.shadow : 'rgba(0,0,0,0.3)';
+        ctx.shadowBlur = o.shadowBlur || 8;
+        ctx.shadowOffsetY = o.shadowOffsetY || 3;
+      }
+      ctx.drawImage(img, -sz / 2, -sz / 2, sz, sz);
+    } else {
+      const fb = info ? info.fallback : String(keyOrEmoji || '');
+      ctx.font = Math.round(sz * 0.88) + 'px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(fb, 0, 1);
+    }
+    ctx.restore();
+  }
+
+  function hydrate(rootEl) {
+    const scope = rootEl || document;
+    const nodes = scope.querySelectorAll('[data-ico]');
+    nodes.forEach((el) => {
+      if (el.getAttribute('data-ico-done') === '1') return;
+      const key = el.getAttribute('data-ico');
+      const sz = Number(el.getAttribute('data-ico-size')) || 20;
+      const extra = el.getAttribute('data-ico-class') || '';
+      if (resolve(key)) {
+        el.innerHTML = html(key, sz, extra);
+        el.setAttribute('data-ico-done', '1');
+      }
+    });
+  }
+
+  window.MathIconKit = {
+    url: url,
+    html: html,
+    getImage: getImage,
+    preload: preload,
+    draw: draw,
+    hydrate: hydrate,
+    resolve: resolve,
+    CATALOG: CATALOG
+  };
+})();
+
+
 /* ===== core/math_bank.js ===== */
 /* ============================================================
    NGÂN HÀNG 80 CÂU HỎI TOÁN THCS (LỚP 6 – 9)
@@ -2295,9 +2596,35 @@ html[data-theme="dark"] .btn-grade-warn {
   const TOTAL_SLIDES = 14; // 0: Hub, 1..12: Games, 13: Scoreboard
 
   const STUDENT_AVATARS = [
-    '🦊', '🐼', '🦁', '🐯', '🐨', '🐸', '🐵', '🦄', '🐙', '🦉', '🐬', '🦖',
-    '🐧', '🐝', '🦋', '🐢', '🐳', '🐰', '🐱', '🐶', '🐥', '🦝', '🦥', '🦩'
+    '🦊', '🐼', '🦁', '🐯', '🐨', '🐵', '🦄', '🐙', '🦉', '🐬', '🦖', '🐧',
+    '🐝', '🦋', '🐢', '🐳', '🐰', '🐱', '🐶', '🐥', '🦝', '🐻'
   ];
+
+  function ico(keyOrEmoji, sizePx, cls) {
+    if (window.MathIconKit && typeof window.MathIconKit.html === 'function') {
+      return window.MathIconKit.html(keyOrEmoji, sizePx, cls);
+    }
+    return '<span aria-hidden="true">' + escapeHtml(keyOrEmoji || '') + '</span>';
+  }
+
+  function drawIco(ctx, keyOrEmoji, cx, cy, sizePx, opts) {
+    if (window.MathIconKit && typeof window.MathIconKit.draw === 'function') {
+      window.MathIconKit.draw(ctx, keyOrEmoji, cx, cy, sizePx, opts);
+      return;
+    }
+    ctx.save();
+    ctx.font = Math.round((sizePx || 28) * 0.85) + 'px "Segoe UI Emoji", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(keyOrEmoji || ''), cx, cy);
+    ctx.restore();
+  }
+
+  function preloadIcos(list) {
+    if (window.MathIconKit && typeof window.MathIconKit.preload === 'function') {
+      window.MathIconKit.preload(list);
+    }
+  }
 
   function getStudentAvatar(student) {
     if (!student) return '🌟';
@@ -2867,7 +3194,7 @@ html[data-theme="dark"] .btn-grade-warn {
     const modal = document.getElementById('winner-modal');
     if (!modal) return;
 
-    document.getElementById('winner-game-pill').textContent = '🎯 ' + activeWinner.gameTitle;
+    document.getElementById('winner-game-pill').innerHTML = ico('target', 18) + ' <span>' + escapeHtml(activeWinner.gameTitle) + '</span>';
     const badgeEl = document.getElementById('winner-badge-pill');
     if (activeWinner.badgeText) {
       badgeEl.textContent = activeWinner.badgeText;
@@ -2877,7 +3204,7 @@ html[data-theme="dark"] .btn-grade-warn {
     }
     const mascotEl = document.getElementById('winner-mascot');
     if (mascotEl) {
-      mascotEl.textContent = getStudentAvatar(real) || '🌟';
+      mascotEl.innerHTML = ico(getStudentAvatar(real) || 'star', 56);
     }
     document.getElementById('winner-student-name').textContent = activeWinner.studentName;
     document.getElementById('winner-student-meta').textContent =
@@ -2970,7 +3297,7 @@ html[data-theme="dark"] .btn-grade-warn {
         const calledCls = s.called ? ' is-called' : '';
         return '<button type="button" class="lifeline-chip' + calledCls + '" data-pick-id="' + escapeHtml(s.id) + '">'
           + '<span class="lf-stt">#' + s.stt + '</span>'
-          + '<span class="lf-avatar" aria-hidden="true">' + getStudentAvatar(s) + '</span>'
+          + '<span class="lf-avatar" aria-hidden="true">' + ico(getStudentAvatar(s), 20) + '</span>'
           + '<span class="lf-name">' + escapeHtml(s.name) + '</span>'
           + (s.called ? '<span class="lf-called-tag">(đã gọi)</span>' : '')
           + '</button>';
@@ -3034,11 +3361,11 @@ html[data-theme="dark"] .btn-grade-warn {
 
     const badgeEl = document.getElementById('winner-badge-pill');
     if (badgeEl) {
-      badgeEl.textContent = activeWinner.badgeText;
+      badgeEl.innerHTML = ico('sos', 17) + ' ' + escapeHtml('Được ' + prevWinner.studentName + ' chọn lên thay!');
       badgeEl.classList.remove('hidden');
     }
     const mascotEl = document.getElementById('winner-mascot');
-    if (mascotEl) mascotEl.textContent = getStudentAvatar(replacement) || '🌟';
+    if (mascotEl) mascotEl.innerHTML = ico(getStudentAvatar(replacement) || 'star', 56);
     document.getElementById('winner-student-name').textContent = activeWinner.studentName;
     document.getElementById('winner-student-meta').textContent =
       cls.name + ' • STT #' + activeWinner.stt + ' • ' + activeWinner.points + ' điểm cộng';
@@ -3157,6 +3484,13 @@ html[data-theme="dark"] .btn-grade-warn {
       if (typeof def.mount === 'function') {
         def.mount(slideEl);
       }
+      // Upgrade header icon badge inside every game slide to Fluent 3D PNG
+      if (def.icon) {
+        const badgeNode = slideEl.querySelector('.p1-icon-badge, .p2-icon-badge, .p3-icon, .p4-icon-badge');
+        if (badgeNode) {
+          badgeNode.innerHTML = ico(def.icon, 30);
+        }
+      }
       mountedSlides[def.slideIndex] = true;
     } catch (err) {
       console.error('Lỗi khởi tạo trò chơi', def.id, err);
@@ -3253,13 +3587,13 @@ html[data-theme="dark"] .btn-grade-warn {
     document.documentElement.setAttribute('data-theme', getTheme());
     const themeIcon = document.getElementById('theme-icon');
     const themeLabel = document.getElementById('theme-label');
-    if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+    if (themeIcon) themeIcon.innerHTML = ico(isDark ? 'sun' : 'moon', 18);
     if (themeLabel) themeLabel.textContent = isDark ? 'Giấy sáng' : 'Bảng đen';
 
     const muteBtn = document.getElementById('btn-mute');
     const muteIcon = document.getElementById('mute-icon');
     if (muteBtn) muteBtn.classList.toggle('is-muted', state.muted);
-    if (muteIcon) muteIcon.textContent = state.muted ? '🔇' : '🔊';
+    if (muteIcon) muteIcon.innerHTML = ico(state.muted ? 'muted' : 'speaker', 18);
   }
 
   function renderDock() {
@@ -3275,7 +3609,7 @@ html[data-theme="dark"] .btn-grade-warn {
       const activeCls = i === currentSlide ? ' active' : '';
       html += '<button type="button" class="dock-dot' + activeCls + '" data-goto="' + i + '" title="'
         + escapeHtml(i + '. ' + meta.title) + '">'
-        + '<span aria-hidden="true">' + escapeHtml(meta.icon) + '</span>'
+        + '<span aria-hidden="true">' + ico(meta.icon, 18) + '</span>'
         + '<span class="dock-dot-num">' + i + '</span>'
         + '<span class="dock-dot-text">' + escapeHtml(meta.short) + '</span>'
         + '</button>';
@@ -3305,9 +3639,9 @@ html[data-theme="dark"] .btn-grade-warn {
       const g = gamesBySlide[i];
       if (g) {
         html += '<button type="button" class="game-card" data-goto="' + i + '" data-launch-slide="' + i + '">'
-          + '<div class="game-card-icon" aria-hidden="true">' + escapeHtml(g.icon || '🎮') + '</div>'
+          + '<div class="game-card-icon" aria-hidden="true">' + ico(g.icon || 'gamepad', 34) + '</div>'
           + '<div class="game-card-body">'
-          + '<span class="game-card-index">✨ SLIDE ' + i + '</span>'
+          + '<span class="game-card-index">' + ico('sparkles', 12) + ' SLIDE ' + i + '</span>'
           + '<h3 class="game-card-title">' + escapeHtml(g.title) + '</h3>'
           + '<p class="game-card-sub">' + escapeHtml(g.subtitle || '') + '</p>'
           + '</div>'
@@ -3315,9 +3649,9 @@ html[data-theme="dark"] .btn-grade-warn {
           + '</button>';
       } else {
         html += '<button type="button" class="game-card" data-goto="' + i + '" data-launch-slide="' + i + '">'
-          + '<div class="game-card-icon" aria-hidden="true">🧩</div>'
+          + '<div class="game-card-icon" aria-hidden="true">' + ico('gamepad', 34) + '</div>'
           + '<div class="game-card-body">'
-          + '<span class="game-card-index">✨ SLIDE ' + i + '</span>'
+          + '<span class="game-card-index">' + ico('sparkles', 12) + ' SLIDE ' + i + '</span>'
           + '<h3 class="game-card-title">Trò chơi #' + i + '</h3>'
           + '<p class="game-card-sub">Đang nạp gói trò chơi...</p>'
           + '</div>'
@@ -3380,7 +3714,7 @@ html[data-theme="dark"] .btn-grade-warn {
         : (s.called ? 'Đã gọi trong tiết — bấm để đánh dấu vắng mặt' : 'Bấm để đánh dấu vắng mặt');
       return '<div class="' + classes.join(' ') + '" data-student-id="' + escapeHtml(s.id) + '" title="' + tip + '">'
         + '<span class="chip-stt">' + s.stt + '</span>'
-        + '<span class="chip-avatar" aria-hidden="true">' + getStudentAvatar(s) + '</span>'
+        + '<span class="chip-avatar" aria-hidden="true">' + ico(getStudentAvatar(s), 19) + '</span>'
         + (s.called && !s.absent ? '<span class="chip-called-dot" title="Đã gọi"></span>' : '')
         + '<span class="chip-name">' + escapeHtml(s.name) + '</span>'
         + (s.points > 0 ? '<span class="chip-badge">+' + s.points + '</span>' : '')
@@ -3430,11 +3764,11 @@ html[data-theme="dark"] .btn-grade-warn {
     const kpi = document.getElementById('score-kpi-strip');
     if (kpi) {
       kpi.innerHTML = ''
-        + '<div class="kpi-card kpi-teal"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">👥</span> Tổng sĩ số</span><span class="kpi-value">' + total + '</span></div>'
-        + '<div class="kpi-card kpi-blue"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">🙋</span> Có mặt</span><span class="kpi-value">' + present + '</span></div>'
-        + '<div class="kpi-card kpi-danger"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">🚫</span> Vắng mặt</span><span class="kpi-value">' + absent + '</span></div>'
-        + '<div class="kpi-card kpi-amber"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">🎯</span> Đã gọi tiết này</span><span class="kpi-value">' + called + '</span></div>'
-        + '<div class="kpi-card kpi-coral"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">⏳</span> Chưa gọi</span><span class="kpi-value">' + remaining + '</span></div>';
+        + '<div class="kpi-card kpi-teal"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">' + ico('people', 20) + '</span> Tổng sĩ số</span><span class="kpi-value">' + total + '</span></div>'
+        + '<div class="kpi-card kpi-blue"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">' + ico('hand', 20) + '</span> Có mặt</span><span class="kpi-value">' + present + '</span></div>'
+        + '<div class="kpi-card kpi-danger"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">' + ico('prohibited', 19) + '</span> Vắng mặt</span><span class="kpi-value">' + absent + '</span></div>'
+        + '<div class="kpi-card kpi-amber"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">' + ico('target', 20) + '</span> Đã gọi tiết này</span><span class="kpi-value">' + called + '</span></div>'
+        + '<div class="kpi-card kpi-coral"><span class="kpi-label"><span class="kpi-icon" aria-hidden="true">' + ico('hourglass', 19) + '</span> Chưa gọi</span><span class="kpi-value">' + remaining + '</span></div>';
     }
 
     const lbCount = document.getElementById('leaderboard-count');
@@ -3454,14 +3788,14 @@ html[data-theme="dark"] .btn-grade-warn {
           let rankHtml = String(idx + 1);
           let topCls = '';
           if (s.points > 0) {
-            if (idx === 0) { rankHtml = '🥇'; topCls = ' lb-top1'; }
-            else if (idx === 1) { rankHtml = '🥈'; topCls = ' lb-top2'; }
-            else if (idx === 2) { rankHtml = '🥉'; topCls = ' lb-top3'; }
+            if (idx === 0) { rankHtml = ico('medal1', 26); topCls = ' lb-top1'; }
+            else if (idx === 1) { rankHtml = ico('medal2', 26); topCls = ' lb-top2'; }
+            else if (idx === 2) { rankHtml = ico('medal3', 26); topCls = ' lb-top3'; }
           }
           const status = s.absent ? 'Vắng mặt' : (s.called ? 'Đã gọi' : 'Chưa gọi');
           return '<div class="lb-row' + topCls + '">'
             + '<span class="lb-rank">' + rankHtml + '</span>'
-            + '<span class="lb-avatar" aria-hidden="true">' + getStudentAvatar(s) + '</span>'
+            + '<span class="lb-avatar" aria-hidden="true">' + ico(getStudentAvatar(s), 22) + '</span>'
             + '<span class="lb-name">' + escapeHtml(s.name) + '</span>'
             + '<span class="lb-status">' + status + '</span>'
             + '<span class="lb-points">' + s.points + ' đ</span>'
@@ -3487,7 +3821,7 @@ html[data-theme="dark"] .btn-grade-warn {
           return '<tr>'
             + '<td class="mono">' + (classHistory.length - idx) + '</td>'
             + '<td class="mono">' + escapeHtml(h.time || '--:--:--') + '</td>'
-            + '<td><span aria-hidden="true" style="margin-right:5px;">' + getStudentAvatar({ name: h.studentName, stt: 0 }) + '</span><strong>' + escapeHtml(h.studentName) + '</strong></td>'
+            + '<td><span aria-hidden="true" style="margin-right:6px;display:inline-block;vertical-align:middle;">' + ico(getStudentAvatar({ name: h.studentName, stt: 0 }), 20) + '</span><strong>' + escapeHtml(h.studentName) + '</strong></td>'
             + '<td>' + escapeHtml(h.gameTitle) + '</td>'
             + '<td><span class="result-badge ' + badgeCls + '">' + escapeHtml(h.status) + '</span></td>'
             + '<td><button type="button" class="btn btn-xs btn-danger-ghost" data-del-his="' + escapeHtml(h.id) + '">Xóa</button></td>'
@@ -3946,6 +4280,10 @@ html[data-theme="dark"] .btn-grade-warn {
     domReady = true;
     broadcastTheme();
     bindEvents();
+    if (window.MathIconKit && typeof window.MathIconKit.hydrate === 'function') {
+      window.MathIconKit.hydrate(document);
+    }
+    preloadIcos(STUDENT_AVATARS);
 
     // Mount any games registered before DOMContentLoaded
     Object.keys(gamesBySlide).forEach((k) => {
@@ -3973,7 +4311,10 @@ html[data-theme="dark"] .btn-grade-warn {
     shuffle: shuffle,
     showToast: showToast,
     goToSlide: goToSlide,
-    getStudentAvatar: getStudentAvatar
+    getStudentAvatar: getStudentAvatar,
+    iconHtml: ico,
+    drawIcon: drawIco,
+    preloadIcons: preloadIcos
   };
 
   if (document.readyState === 'loading') {
@@ -4906,11 +5247,14 @@ html[data-theme="dark"] .btn-grade-warn {
       }
       historyListEl.innerHTML = recentWinners
         .map(
-          (item, i) => `
+          (item) => {
+            const icHtml = typeof MA.iconHtml === 'function' ? MA.iconHtml(item.icon, 20) : item.icon;
+            return `
           <div class="p1-history-item">
-            <span>${item.icon} ${escapeHtml(item.name)}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;">${icHtml} ${escapeHtml(item.name)}</span>
             <span style="color:var(--p1-muted);font-size:12px;">#${item.stt}</span>
-          </div>`
+          </div>`;
+          }
         )
         .join('');
     }
@@ -5042,14 +5386,13 @@ html[data-theme="dark"] .btn-grade-warn {
         ctx.stroke();
       }
 
-      // Cute seabed accents (universally supported emojis across all Windows versions)
-      ctx.font = '24px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText('🌿', cw * 0.12, ch - 8);
-      ctx.fillText('🐚', cw * 0.36, ch - 6);
-      ctx.fillText('⭐', cw * 0.62, ch - 7);
-      ctx.fillText('🌺', cw * 0.87, ch - 8);
+      // Cute seabed accents (Fluent 3D sprites!)
+      if (typeof MA.drawIcon === 'function') {
+        MA.drawIcon(ctx, 'coral', cw * 0.12, ch - 22, 34, { shadow: true });
+        MA.drawIcon(ctx, 'shell', cw * 0.36, ch - 20, 30, { shadow: true });
+        MA.drawIcon(ctx, 'star', cw * 0.62, ch - 21, 30, { shadow: true });
+        MA.drawIcon(ctx, 'hibiscus', cw * 0.87, ch - 22, 32, { shadow: true });
+      }
       ctx.restore();
 
       // Animated rising bubbles with tiny math icons
@@ -5114,11 +5457,10 @@ html[data-theme="dark"] .btn-grade-warn {
       ctx.fillStyle = '#F59E0B';
       ctx.fillRect(-40, -5, 80, 5);
 
-      // Angler mascot in boat (universal classic emoji)
-      ctx.font = '28px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText('👦', -6, -8);
+      // Angler mascot in boat (Fluent 3D student sprite)
+      if (typeof MA.drawIcon === 'function') {
+        MA.drawIcon(ctx, 'student', -6, -26, 38, { shadow: true });
+      }
 
       // Small triangular flag
       ctx.strokeStyle = '#78350F';
@@ -5219,14 +5561,16 @@ html[data-theme="dark"] .btn-grade-warn {
         ctx.restore();
       }
 
-      // Sea creature icon (flip horizontally when swimming left)
+      // Sea creature icon (glossy Fluent 3D PNG, flipped cleanly when swimming right!)
       ctx.save();
-      ctx.rotate(wiggle);
-      ctx.scale(f.dir === 1 ? -1 : 1, 1);
-      ctx.font = `${emojiSize}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(f.creature.icon, 0, -4);
+      if (typeof MA.drawIcon === 'function') {
+        MA.drawIcon(ctx, f.creature.icon, 0, -6, Math.round(44 * f.scale), {
+          rotate: wiggle,
+          flipX: f.dir === 1,
+          shadow: 'rgba(0, 0, 0, 0.35)',
+          shadowBlur: 7
+        });
+      }
       ctx.restore();
 
       // Name pill right beneath the creature
@@ -5630,6 +5974,9 @@ html[data-theme="dark"] .btn-grade-warn {
 
       onEnter() {
         active = true;
+        if (typeof MA.preloadIcons === 'function') {
+          MA.preloadIcons(SEA_CREATURES.map((c) => c.icon).concat(['coral', 'shell', 'star', 'hibiscus', 'student']));
+        }
         if (root) root.setAttribute('data-p1-theme', getTheme());
         doResize();
         refreshRoster();
@@ -6430,6 +6777,9 @@ html[data-theme="dark"] .btn-grade-warn {
 
       onEnter() {
         active = true;
+        if (typeof MA.preloadIcons === 'function') {
+          MA.preloadIcons(SEA_CREATURES.map((c) => c.icon).concat(['coral', 'shell', 'star', 'hibiscus', 'student']));
+        }
         if (root) root.setAttribute('data-p1-theme', getTheme());
         syncHeatWithEligible();
         doResize();
@@ -7385,6 +7735,9 @@ html[data-theme="dark"] .btn-grade-warn {
 
       onEnter() {
         active = true;
+        if (typeof MA.preloadIcons === 'function') {
+          MA.preloadIcons(SEA_CREATURES.map((c) => c.icon).concat(['coral', 'shell', 'star', 'hibiscus', 'student']));
+        }
         if (root) root.setAttribute('data-p1-theme', getTheme());
         refreshRoster();
         doResize();
@@ -12482,13 +12835,12 @@ html[data-theme="dark"] .btn-grade-warn {
       ctx.closePath();
       ctx.fill();
 
-      // Side pine trees
-      ctx.font = '34px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textBaseline = 'bottom';
-      ctx.textAlign = 'left';
-      ctx.fillText('🌲', 6, h - 74);
-      ctx.textAlign = 'right';
-      ctx.fillText('🌲', w - 6, h - 72);
+      // Side pine trees (Fluent 3D!)
+      const m = MA();
+      if (m && typeof m.drawIcon === 'function') {
+        m.drawIcon(ctx, 'pine', 26, h - 94, 46, { shadow: true });
+        m.drawIcon(ctx, 'pine', w - 26, h - 92, 46, { shadow: true });
+      }
     }
 
     function drawTractorBeam(ctx) {
@@ -12557,10 +12909,10 @@ html[data-theme="dark"] .btn-grade-warn {
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = '26px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('👽', 0, -17);
+      const m = MA();
+      if (m && typeof m.drawIcon === 'function') {
+        m.drawIcon(ctx, 'alien', 0, -19, 34);
+      }
 
       // Dome highlight glint
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
@@ -12645,10 +12997,10 @@ html[data-theme="dark"] .btn-grade-warn {
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = '24px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(c.avatar, 0, -11);
+      const m = MA();
+      if (m && typeof m.drawIcon === 'function') {
+        m.drawIcon(ctx, c.avatar, 0, -12, 32);
+      }
 
       // Readable name pill beneath
       const label = `#${c.student.stt} ${c.shortLabel}`;
@@ -12706,10 +13058,10 @@ html[data-theme="dark"] .btn-grade-warn {
         ctx.globalAlpha = Math.max(0, sp.life);
         ctx.fillStyle = sp.color;
         if (sp.star) {
-          ctx.font = `${Math.round(sp.size * 2.2)}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('✨', sp.x, sp.y);
+          const m = MA();
+          if (m && typeof m.drawIcon === 'function') {
+            m.drawIcon(ctx, 'sparkles', sp.x, sp.y, Math.round(sp.size * 2.4));
+          }
         } else {
           ctx.beginPath();
           ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
@@ -12800,6 +13152,10 @@ html[data-theme="dark"] .btn-grade-warn {
       },
       onEnter() {
         active = true;
+        const m = MA();
+        if (m && typeof m.preloadIcons === 'function') {
+          m.preloadIcons(['alien', 'pine', 'sparkles', 'ufo']);
+        }
         buildCrowd();
         if (!ro && ui && typeof ResizeObserver !== 'undefined') {
           ro = new ResizeObserver(() => {
@@ -14080,12 +14436,14 @@ html[data-theme="dark"] .btn-grade-warn {
         historyEl.innerHTML = '<div class="p4-history-empty">Chưa có quả trứng nào nở.</div>';
         return;
       }
-      historyEl.innerHTML = recentWinners.map((it) => `
+      historyEl.innerHTML = recentWinners.map((it) => {
+        const ic = typeof MA.iconHtml === 'function' ? MA.iconHtml(it.icon, 20) : it.icon;
+        return `
         <div class="p4-history-item">
-          <span>${it.icon} ${escapeHtml(it.name)}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${ic} ${escapeHtml(it.name)}</span>
           <span style="color:var(--p4-muted);font-size:12px;">#${it.stt}</span>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function setBusyUI(busy, text) {
@@ -14139,15 +14497,13 @@ html[data-theme="dark"] .btn-grade-warn {
       ctx.closePath();
       ctx.fill();
 
-      // Corner foliage icons
-      ctx.font = '30px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textBaseline = 'bottom';
-      ctx.textAlign = 'left';
-      ctx.fillText('🌿', 10, ch - 6);
-      ctx.fillText('🌴', 10, 44);
-      ctx.textAlign = 'right';
-      ctx.fillText('🌿', cw - 10, ch - 6);
-      ctx.fillText('🌋', cw - 12, 46);
+      // Corner foliage icons (Fluent 3D!)
+      if (typeof MA.drawIcon === 'function') {
+        MA.drawIcon(ctx, 'herb', 26, ch - 24, 38, { shadow: true });
+        MA.drawIcon(ctx, 'palm', 30, 30, 44, { shadow: true });
+        MA.drawIcon(ctx, 'herb', cw - 26, ch - 24, 38, { flipX: true, shadow: true });
+        MA.drawIcon(ctx, 'volcano', cw - 34, 32, 46, { shadow: true });
+      }
       ctx.restore();
 
       // Top playful hint
@@ -14209,10 +14565,9 @@ html[data-theme="dark"] .btn-grade-warn {
             ctx.lineTo(Math.cos(a) * egg.rx * 1.45, Math.sin(a) * egg.rx * 1.45 - 6);
             ctx.stroke();
           }
-          ctx.font = `${Math.round(egg.rx * 1.55)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(hatchedCreature.icon, 0, -6);
+          if (typeof MA.drawIcon === 'function') {
+            MA.drawIcon(ctx, hatchedCreature.icon, 0, -10, Math.round(egg.rx * 1.95), { shadow: true });
+          }
 
           // Cracked lower shell cup
           ctx.fillStyle = egg.shell;
@@ -14302,17 +14657,15 @@ html[data-theme="dark"] .btn-grade-warn {
           ctx.restore();
         }
 
-        // Bouncing golden hammer above highlighted egg
+        // Bouncing golden hammer above highlighted egg (Fluent 3D!)
         if (isHighlighted && (phase === 'hopping' || phase === 'tapping')) {
           const swing = phase === 'tapping' ? Math.sin(timeNow * 28) * 0.55 : -0.25;
-          ctx.save();
-          ctx.translate(egg.rx * 0.72, -egg.ry * 0.92);
-          ctx.rotate(swing);
-          ctx.font = `${Math.round(clamp(egg.rx * 1.1, 30, 42))}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('🔨', 0, 0);
-          ctx.restore();
+          if (typeof MA.drawIcon === 'function') {
+            MA.drawIcon(ctx, 'hammer', egg.rx * 0.72, -egg.ry * 0.92, Math.round(clamp(egg.rx * 1.35, 36, 52)), {
+              rotate: swing,
+              shadow: true
+            });
+          }
         }
 
         ctx.restore();
@@ -14327,10 +14680,9 @@ html[data-theme="dark"] .btn-grade-warn {
         ctx.rotate(p.rot);
         ctx.fillStyle = p.color;
         if (p.star) {
-          ctx.font = `${Math.round(p.size * 1.8)}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('✨', 0, 0);
+          if (typeof MA.drawIcon === 'function') {
+            MA.drawIcon(ctx, 'sparkles', 0, 0, Math.round(p.size * 2.2));
+          }
         } else {
           ctx.beginPath();
           ctx.moveTo(-p.size / 2, p.size / 2);
@@ -14593,6 +14945,9 @@ html[data-theme="dark"] .btn-grade-warn {
 
       onEnter() {
         active = true;
+        if (typeof MA.preloadIcons === 'function') {
+          MA.preloadIcons(HATCH_CREATURES.map((c) => c.icon).concat(['hammer', 'palm', 'volcano', 'herb', 'sparkles']));
+        }
         if (root) root.setAttribute('data-p4-theme', getTheme());
         doResize();
         buildEggs();
@@ -14762,12 +15117,14 @@ html[data-theme="dark"] .btn-grade-warn {
         historyEl.innerHTML = '<div class="p4-history-empty">Chưa có lượt nhảy nào.</div>';
         return;
       }
-      historyEl.innerHTML = recentWinners.map((it) => `
+      historyEl.innerHTML = recentWinners.map((it) => {
+        const crownHtml = typeof MA.iconHtml === 'function' ? MA.iconHtml('crown', 19) : '👑';
+        return `
         <div class="p4-history-item">
-          <span>👑 ${escapeHtml(it.name)}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${crownHtml} ${escapeHtml(it.name)}</span>
           <span style="color:var(--p4-muted);font-size:12px;">#${it.stt}</span>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function setBusyUI(busy, text) {
@@ -14825,16 +15182,13 @@ html[data-theme="dark"] .btn-grade-warn {
       });
       ctx.restore();
 
-      // Decorative lotus blossoms in corners (universally supported)
-      ctx.save();
-      ctx.font = '32px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('🌸', 34, 34);
-      ctx.fillText('🌸', cw - 34, 36);
-      ctx.fillText('🌺', 36, ch - 30);
-      ctx.fillText('🌸', cw - 36, ch - 30);
-      ctx.restore();
+      // Decorative glossy 3D lotus blossoms in corners
+      if (typeof MA.drawIcon === 'function') {
+        MA.drawIcon(ctx, 'lotus', 38, 36, 46, { shadow: true });
+        MA.drawIcon(ctx, 'lotus', cw - 38, 36, 46, { flipX: true, shadow: true });
+        MA.drawIcon(ctx, 'hibiscus', 40, ch - 34, 42, { shadow: true });
+        MA.drawIcon(ctx, 'lotus', cw - 38, ch - 34, 46, { shadow: true });
+      }
 
       // Empty state
       if (pads.length === 0) {
@@ -14884,13 +15238,10 @@ html[data-theme="dark"] .btn-grade-warn {
         }
         ctx.restore();
 
-        // Cute avatar above center (hide when frog sits on this pad so icons don't overlap)
+        // Cute 3D mascot avatar above center (hide when frog sits on this pad so icons don't overlap)
         const frogHere = (phase === 'idle' && idx === frogPadIdx) || (phase === 'landed' && idx === targetPadIdx);
-        if (!frogHere) {
-          ctx.font = '18px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(p.avatar, 0, -10);
+        if (!frogHere && typeof MA.drawIcon === 'function') {
+          MA.drawIcon(ctx, p.avatar, 0, -10, 28, { shadow: true });
         }
 
         // Name pill beneath
@@ -14932,19 +15283,15 @@ html[data-theme="dark"] .btn-grade-warn {
       ctx.ellipse(frogX, frogY + 8, 18 * clamp(1 - frogJumpH * 0.003, 0.6, 1), 8, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Frog body arcs upward
+      // Frog body arcs upward (glossy Fluent 3D frog + crown!)
       ctx.translate(frogX, frogY - frogJumpH - 6);
       ctx.scale(frogScale, frogScale);
-      if (phase === 'landed') {
-        ctx.font = '24px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText('👑', 0, -18);
+      if (typeof MA.drawIcon === 'function') {
+        if (phase === 'landed') {
+          MA.drawIcon(ctx, 'crown', 0, -34, 30, { shadow: true });
+        }
+        MA.drawIcon(ctx, 'frog', 0, -2, 52, { shadow: 'rgba(0,0,0,0.35)', shadowBlur: 8 });
       }
-      ctx.font = '42px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('🐸', 0, 0);
       ctx.restore();
     }
 
@@ -15177,6 +15524,9 @@ html[data-theme="dark"] .btn-grade-warn {
 
       onEnter() {
         active = true;
+        if (typeof MA.preloadIcons === 'function') {
+          MA.preloadIcons(['frog', 'crown', 'lotus', 'hibiscus', 'blossom']);
+        }
         if (root) root.setAttribute('data-p4-theme', getTheme());
         doResize();
         buildPads();
